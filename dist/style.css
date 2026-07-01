@@ -1,0 +1,85 @@
+crazygl-hero[data-crazygl="image-masked-text"] {
+	crazygl-stage {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+	}
+
+	.crazygl-imt-vignette {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: radial-gradient(
+			ellipse at center,
+			transparent 35%,
+			rgba(0, 0, 0, calc(var(--cgl-imt-vignette, 0.2) * 0.6)) 75%,
+			rgba(0, 0, 0, var(--cgl-imt-vignette, 0.2)) 100%
+		);
+	}
+
+	crazygl-content {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: clamp(16px, 3vw, 40px);
+		pointer-events: none;
+	}
+
+	.crazygl-imt-content {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: clamp(14px, 1.6vw, 24px);
+		max-width: min(1180px, 98%);
+		pointer-events: auto;
+	}
+
+	.crazygl-imt-heading {
+		display: block;
+		text-shadow: none;
+		/* Belt-and-suspenders: even if a single word overflows the content
+		   box, let it overhang sideways rather than be cropped by the parent
+		   flex column. The stage still clips at its own edges. */
+		overflow: visible;
+	}
+
+	.crazygl-imt-sub {
+		display: block;
+		color: rgba(20, 20, 30, 0.72);
+		font-size: clamp(0.96rem, 1.2vw, 1.1rem);
+		line-height: 1.5;
+		max-width: 36em;
+		margin: 0 auto;
+	}
+
+	.crazygl-imt-cta {
+		appearance: none;
+		display: inline-flex;
+		align-items: center;
+		align-self: center;
+		gap: 0.5em;
+		padding: 0.85em 1.5em;
+		border-radius: 999px;
+		border: 1px solid rgba(0, 0, 0, 0.22);
+		background: rgba(255, 255, 255, 0.55);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		color: #1a1a22;
+		font: inherit;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+		cursor: pointer;
+		transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+	}
+	.crazygl-imt-cta:hover {
+		background: rgba(255, 255, 255, 0.78);
+		border-color: rgba(0, 0, 0, 0.42);
+		transform: translateY(-1px);
+	}
+}

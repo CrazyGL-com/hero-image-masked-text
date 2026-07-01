@@ -1,0 +1,261 @@
+{
+	"name": "Image Masked Text",
+	"slug": "image-masked-text",
+	"version": 1,
+	"description": "A heading whose letterforms are filled with a photograph. Uses native CSS background-clip:text so the wordmark stays selectable and crisp at any zoom, with cover, contain, or custom-percent fit modes.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"image-mask",
+		"typography",
+		"background-clip",
+		"headline",
+		"css"
+	],
+	"category": "Typography",
+	"featured": true,
+	"dateCreated": 1780617600000,
+	"poster": "/images/heroes/image-masked-text.png",
+	"install": {
+		"package": "@crazygl/hero-image-masked-text"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1200,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": false,
+		"usesWebGL": false,
+		"usesThree": false,
+		"pointerTracking": false,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"supportsImages": true,
+		"supportsTransparency": true,
+		"interactive": false,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"none"
+		],
+		"interactivity": "none"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "textarea",
+						"default": "Masked Text",
+						"description": "The wordmark filled with the photograph. Short bold words read most legibly. Press Enter for a hard line break."
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "The letterforms borrow their colour from the photograph beneath.",
+						"description": "Optional supporting copy below the wordmark. Empty hides it."
+					},
+					{
+						"id": "ctaLabel",
+						"label": "CTA label",
+						"type": "text",
+						"default": "",
+						"description": "Optional CTA. Empty hides it."
+					},
+					{
+						"id": "onCTAClick",
+						"label": "On CTA click",
+						"type": "text",
+						"default": "",
+						"description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+					}
+				]
+			},
+			{
+				"label": "Image",
+				"fields": [
+					{
+						"id": "image",
+						"label": "Image",
+						"type": "media",
+						"default": "https://crazygl.com/samples/nature2.avif",
+						"description": "Photograph that fills the letterforms. PNG / JPG / WebP / AVIF supported. Use high-contrast imagery with subjects centred so the letters land on the interesting parts."
+					},
+					{
+						"id": "imageFit",
+						"label": "Image fit",
+						"type": "select",
+						"default": "cover",
+						"options": [
+							{
+								"label": "Cover (fill, may crop)",
+								"value": "cover"
+							},
+							{
+								"label": "Contain (fit inside)",
+								"value": "contain"
+							},
+							{
+								"label": "Custom percent",
+								"value": "percent"
+							}
+						],
+						"description": "How the image fits inside the wordmark bounding box."
+					},
+					{
+						"id": "imagePercent",
+						"label": "Image size",
+						"type": "slider",
+						"default": 102,
+						"min": 40,
+						"max": 300,
+						"step": 1,
+						"unit": "%",
+						"description": "Image size as a percentage of the wordmark when fit is Custom.",
+						"showWhen": {
+							"imageFit": "percent"
+						}
+					},
+					{
+						"id": "imageOffsetX",
+						"label": "Image offset X",
+						"type": "slider",
+						"default": 50,
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"unit": "%",
+						"description": "Horizontal anchor of the image inside the wordmark. 50% centres; 0/100 pin to the edges."
+					},
+					{
+						"id": "imageOffsetY",
+						"label": "Image offset Y",
+						"type": "slider",
+						"default": 50,
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"unit": "%",
+						"description": "Vertical anchor of the image inside the wordmark."
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "fallbackTextColor",
+						"label": "Fallback text colour",
+						"type": "color",
+						"default": "#0c0c10",
+						"description": "Colour the heading uses if no image is supplied (the wordmark renders as solid text)."
+					},
+					{
+						"id": "textAlign",
+						"label": "Alignment",
+						"type": "select",
+						"default": "center",
+						"options": [
+							{
+								"label": "Left",
+								"value": "left"
+							},
+							{
+								"label": "Center",
+								"value": "center"
+							},
+							{
+								"label": "Right",
+								"value": "right"
+							}
+						],
+						"description": "Horizontal alignment of the wordmark."
+					},
+					{
+						"id": "fontSize",
+						"label": "Font size",
+						"type": "slider",
+						"default": 260,
+						"min": 60,
+						"max": 520,
+						"step": 1,
+						"unit": "px",
+						"description": "Wordmark font size. Bigger reveals more photo per character."
+					},
+					{
+						"id": "letterSpacing",
+						"label": "Letter spacing",
+						"type": "slider",
+						"default": -0.02,
+						"min": -0.08,
+						"max": 0.2,
+						"step": 0.005,
+						"unit": "em",
+						"description": "Tracking."
+					},
+					{
+						"id": "lineHeight",
+						"label": "Line height",
+						"type": "slider",
+						"default": 0.95,
+						"min": 0.85,
+						"max": 1.4,
+						"step": 0.01,
+						"description": "Line height for multi-line headings."
+					},
+					{
+						"id": "headingFontFamily",
+						"label": "Heading font",
+						"type": "font",
+						"default": "Inter",
+						"description": "Family. Ultra-heavy display sans serifs (Inter 900, Anton, Bebas Neue) maximise the visible image area."
+					},
+					{
+						"id": "headingFontWeight",
+						"label": "Heading weight",
+						"type": "slider",
+						"default": 900,
+						"min": 400,
+						"max": 900,
+						"step": 100,
+						"description": "Weight. 800\u2013900 gives the most surface area for the image."
+					}
+				]
+			},
+			{
+				"label": "Backdrop",
+				"fields": [
+					{
+						"id": "transparentBackground",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false,
+						"description": "Drops the deepest backdrop so the hero composes onto whatever section background sits behind it."
+					},
+					{
+						"id": "bgColor",
+						"label": "Background colour",
+						"type": "color",
+						"default": "#f4ede0",
+						"description": "Backdrop behind the wordmark when transparent mode is off. Editorial creams / off-whites read magazine; deep blacks read poster."
+					},
+					{
+						"id": "vignetteStrength",
+						"label": "Vignette",
+						"type": "slider",
+						"default": 0.2,
+						"min": 0,
+						"max": 1,
+						"step": 0.02,
+						"description": "Edge darkening to focus the eye."
+					}
+				]
+			}
+		]
+	}
+}
